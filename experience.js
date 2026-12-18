@@ -72,6 +72,11 @@ function syncCover(){
 window.addEventListener('nf-render',syncCover)
 window.addEventListener('pageshow',syncCover)
 document.addEventListener('visibilitychange',syncCover)
+function localGreeting(name='',at=new Date()){
+ const h=at.getHours(),period=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const first=String(name||'').trim().split(/\s+/)[0];
+ return period+(first?', '+first:'')+'!'
+}
 function todayBadge(){
  const week=D(T,{weekday:'long'});
  return `<button type="button" class="today-stamp" onclick="openToday()"><span>${I('calendar',17)} HOJE</span><strong>${week[0].toUpperCase()+week.slice(1)}, ${D(T,{day:'numeric',month:'long'})}</strong></button>`

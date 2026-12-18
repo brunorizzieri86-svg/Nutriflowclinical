@@ -1,6 +1,6 @@
 'use strict';
 window.N=(()=>{
- const VERSION='0.10.0',FORMAT='nutriflow-clinical-backup',TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+ const VERSION='0.11.0',FORMAT='nutriflow-clinical-backup',TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
  const uid=()=>crypto.randomUUID(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=(s,opts={})=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',opts):'—',br=(n,d=1)=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d}),money=c=>(Number(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};

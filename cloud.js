@@ -259,10 +259,32 @@ const Cloud=(()=>{
   }finally{bs.forEach(b=>b.disabled=false)}
  }
  async function signOut(){
+  if(typeof Access!=='undefined')return Access.signOut();
   if(!window.confirm('Sair da nuvem neste aparelho? Os dados continuam salvos aqui, mas deixam de sincronizar até você entrar de novo.'))return;
   clearTimeout(timer);stop();try{await sb?.auth.signOut()}catch{}
   failed.clear();user=null;meta=null;try{await N.del('cloud-meta')}catch{}
   setSt('off');open();toast('Você saiu da nuvem neste aparelho')
+ }
+
+
+ async function session(){const c=await client();const r=await c.auth.getSession();if(r.error)throw r.error;return r.data.session}
+ async function authenticate(email,password,create=false,metadata={}){
+  const c=await client();
+  const r=create?await c.auth.signUp({email,password,options:{data:metadata,emailRedirectTo:location.origin+location.pathname}}):await c.auth.signInWithPassword({email,password});
+  if(r.error)throw r.error;return r.data
+ }
+ async function requestRecovery(email){const c=await client();const r=await c.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(r.error)throw r.error}
+ async function acceptLink(){
+  const params=new URLSearchParams(location.hash.slice(1)),code=new URLSearchParams(location.search).get('code');
+  if(!params.has('access_token')&&!code)return null;
+  const c=await client();const r=code?await c.auth.exchangeCodeForSession(code):await c.auth.setSession({access_token:params.get('access_token'),refresh_token:params.get('refresh_token')});
+  if(r.error)throw r.error;history.replaceState(null,'',location.pathname);return {session:r.data.session,recovery:params.get('type')==='recovery'}
+ }
+ async function changePassword(password){const c=await client();const r=await c.auth.updateUser({password});if(r.error)throw r.error}
+ async function logout(){
+  await saveQueue.catch(()=>{});clearTimeout(timer);clearTimeout(qTimer);clearTimeout(renderT);queue=[];stop();
+  const r=await (await client()).auth.signOut({scope:'local'});if(r.error)throw r.error;
+  user=null;meta=null;setSt('off')
  }
 
  /* ---------- telas ---------- */
@@ -275,6 +297,7 @@ const Cloud=(()=>{
  function body(){
   const b=document.getElementById('cloud-body');if(!b)return;
   if(!user){
+   if(typeof Access!=='undefined'){b.innerHTML='<p class="cloud-lead">Entre na sua conta para sincronizar os registros entre o computador e o celular.</p><button class="btn" onclick="closeModal();Access.openLogin()">Entrar na minha conta</button>';return}
    b.innerHTML=`<p class="cloud-lead">Entre com seu e-mail para usar o NutriFlow no <b>celular</b> e no <b>computador</b> com os mesmos dados, atualizados em tempo real.</p>
    <form id="cloud-form" class="cloud-form" onsubmit="event.preventDefault();Cloud.signIn(false)">
     <label>E-mail<input name="email" type="email" autocomplete="username" required placeholder="voce@exemplo.com"></label>
@@ -316,5 +339,5 @@ const Cloud=(()=>{
  }
  function init(){wire()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- return {open,signIn,signOut,now,hash,canon,sync,schedulePush,fetchFile,status:()=>st};
+ return {open,signIn,signOut,now,hash,canon,sync,schedulePush,fetchFile,session,authenticate,requestRecovery,acceptLink,changePassword,logout,status:()=>st};
 })();
