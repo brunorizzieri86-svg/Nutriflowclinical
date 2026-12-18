@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320">
+<defs>
+<linearGradient id="tile" x2=".45" y2="1"><stop stop-color="#0095de"/><stop offset=".42" stop-color="#00376c"/><stop offset="1" stop-color="#031337"/></linearGradient>
+<linearGradient id="leaf" x2=".25" y2="1"><stop stop-color="#8af8ae"/><stop offset="1" stop-color="#10b779"/></linearGradient>
+<linearGradient id="flow"><stop offset=".34" stop-color="white"/><stop offset="1" stop-color="#a0f9d1"/></linearGradient>
+</defs>
+<rect width="320" height="320" rx="74" fill="url(#tile)"/>
+<path fill="url(#leaf)" d="M189 168C166 87 214 56 268 56V213Q268 236 252 243L199 210Z"/>
+<path fill="url(#flow)" d="M51 254V121C51 78 96 66 131 90Q156 106 188 155C198 103 239 104 255 76C247 111 201 121 197 167Q241 220 267 213C264 256 213 268 178 237Q160 224 106 157V222Q106 254 76 254Z"/>
+</svg>

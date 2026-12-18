@@ -1,0 +1,18 @@
+.nf-lockup,.nf-mono,.br-symbol{display:block;flex:none;background-image:url("nutriflow.png");background-repeat:no-repeat}
+.nf-lockup{width:100%;aspect-ratio:1400/360;background-size:109.7143% auto;background-position:61.03% 18.55%}
+.sidebar .brand{padding:0;margin:0 0 18px;background:#fff;box-shadow:0 3px 10px #00102033;border:0;border-radius:13px;cursor:pointer;width:100%;box-sizing:border-box;padding:10px 13px}
+.loading .nf-lockup{width:min(245px,70vw);margin:0 auto 16px}
+.loading{flex-direction:column;align-items:center}
+.ph-brand .nf-lockup{width:clamp(91px,29vw,145px);filter:none}
+.topbar .ph-brand{background:white;height:auto;border-radius:9px;padding:5px 7px;flex-shrink:0}
+@media(max-width:365px){.ph-brand .nf-lockup{width:83px}.topbar .ph-brand{padding:5px}}
+.nf-mono{width:78px;aspect-ratio:824/216;background-size:186.408% auto;background-position:87.22% 87.87%;margin-right:auto;mix-blend-mode:multiply}
+.br-symbol{background-image:url("bruno-rizzieri.png");background-size:438.857% auto;background-position:50.25% 31.09%;width:25px;aspect-ratio:350/310;mix-blend-mode:multiply}
+.developer-mark .byline{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font:500 10px/1.1 system-ui;white-space:nowrap}
+.byline b{font-size:11px;letter-spacing:.065em;color:#122e57}
+.byline em{font-style:normal;color:#066dac}
+.app-footer .developer-mark{display:flex;align-items:center;gap:7px;flex-wrap:nowrap}
+:is(.document-sheet,.brandpaper) .developer-mark{display:flex;align-items:center;flex-wrap:nowrap;width:100%}
+:is(.document-sheet,.brandpaper) .br-symbol{width:15px;filter:grayscale(1) contrast(240%)}
+:is(.document-sheet,.brandpaper) .byline,:is(.document-sheet,.brandpaper) .byline :is(b,em){font-size:8px;color:black}
+.loading{align-content:center;background:white}.sidebar .brand:focus-visible{outline:3px solid #5fe2c7;outline-offset:3px}

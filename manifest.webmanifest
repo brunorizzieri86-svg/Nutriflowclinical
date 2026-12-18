@@ -1,0 +1,32 @@
+{
+ "id": "./",
+ "name": "NutriFlow Clinical",
+ "short_name": "NutriFlow",
+ "lang": "pt-BR",
+ "start_url": "./",
+ "display": "standalone",
+ "theme_color": "#102b4b",
+ "background_color": "#ffffff",
+ "icons": [
+  {
+   "src": "nf-192.png",
+   "type": "image/png",
+   "sizes": "192x192",
+   "purpose": "any"
+  },
+  {
+   "src": "nf-512.png",
+   "type": "image/png",
+   "sizes": "512x512",
+   "purpose": "any"
+  }
+ ],
+ "description": "Consultório de nutrição: agenda, pacientes, avaliações, planos alimentares, financeiro e backup protegido.",
+ "scope": "./",
+ "orientation": "any",
+ "categories": [
+  "health",
+  "medical",
+  "productivity"
+ ]
+}

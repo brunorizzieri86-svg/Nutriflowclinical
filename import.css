@@ -1,0 +1,16 @@
+.miSteps,.miGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.miSteps b{border-bottom:3px solid #dde7ef;color:#62778a;padding:0 0 10px;font-size:13px}
+.miSteps .on{color:#1456bc;border-color:#2167df}
+.mig p{line-height:1.55;font-size:14px;color:#486178;margin:12px 0}
+.miGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mig label{display:grid;gap:7px;font-weight:650;font-size:14px}
+.mig select,.mig input{min-width:0;width:100%;font-weight:400;text-overflow:ellipsis}
+.mig .miFile{border:1px dashed #81a7cd;background:#f1f7ff;padding:18px;border-radius:16px;color:#164d87}
+.miFile input::file-selector-button{background:#174ea9;border:0;border-radius:8px;color:white;padding:8px;cursor:pointer}
+.mig .miRow{grid-template-columns:22px minmax(0,1fr);border:1px solid #d8e5ef;border-radius:12px;padding:12px;margin:10px 0;cursor:pointer;line-height:1.55;font-weight:400;overflow-wrap:anywhere;white-space:pre-line}
+.miRow input{height:18px;width:18px;accent-color:#185ace}
+.miRow b,.miRow strong{display:block;color:#155b68}
+.miBad b,.mig #miError{color:#9b3618}
+.miBad{background:#fff6ed}
+.miDialog .dialog-footer{flex-wrap:wrap}
+@media(max-width:600px){.miGrid{grid-template-columns:1fr}.miSteps b{font-size:11px}.miDialog .dialog-footer{gap:6px;padding:10px}.miDialog .btn{font-size:12px;padding:9px}}
