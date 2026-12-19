@@ -79,10 +79,10 @@ const Migration=(()=>{
  follow:['Acompanhamentos','Um registro de acompanhamento por linha (relato, adesão, água, sono). Importe primeiro os pacientes.',{...person,date:'Data|Data do registro|Data do acompanhamento',note:'Relato|Observações|Anotações|Acompanhamento|Obs|Relato do paciente',adherence:'Adesão|Adesão %|Adesão ao plano',water:'Água|Água ml|Água (ml)',sleep:'Sono|Sono horas|Horas de sono'},['name','date','note']],
  appointments:['Consultas e agenda','Uma consulta por linha, com data e horário. Importe primeiro os pacientes.',{...person,date:'Data|Dia|Data da consulta',time:'Horário|Hora',type:'Atendimento|Tipo|Tipo de consulta',status:'Situação|Status',duration:'Duração|Duração (min)|Minutos',location:'Local|Local da consulta',value:'Valor|Valor da consulta|Valor (R$)',notes:'Observações|Obs|Notas'},['name','date','time']],
  goals:['Metas dos pacientes','Uma meta por linha, com título e prazo. Importe primeiro os pacientes.',{...person,title:'Meta|Título|Objetivo da meta|Descrição da meta',date:'Prazo|Data|Data limite',note:'Observações|Obs|Detalhes'},['name','title','date']],
- foods:['Alimentos','Um alimento por linha, valores por 100 g. Os seus alimentos entram na Biblioteca.',{name:'Alimento|Nome|Nome do alimento',category:'Categoria|Grupo',kcal:'Calorias|Kcal|Energia|Energia kcal',protein:'Proteína|Proteínas|Proteína g',carbs:'Carboidrato|Carboidratos|Carbo|Carboidrato g',fat:'Gordura|Gorduras|Lipídios|Gordura g',fiber:'Fibra|Fibras|Fibra g',source:'Fonte|Tabela'},['name','kcal']]
+ foods:['Alimentos','Um alimento por linha. Informe Unidade (g, mL ou un) e Quantidade de referência; sem essas colunas, a base será 100 g.',{name:'Alimento|Nome|Nome do alimento',category:'Categoria|Grupo',kcal:'Calorias|Kcal|Energia|Energia kcal',protein:'Proteína|Proteínas|Proteína g',carbs:'Carboidrato|Carboidratos|Carbo|Carboidrato g',fat:'Gordura|Gorduras|Lipídios|Gordura g',fiber:'Fibra|Fibras|Fibra g',source:'Fonte|Tabela',measureUnit:'Unidade|Tipo de medida|Unidade da referência',referenceAmount:'Quantidade de referência|Referência|Base quantitativa',densityGPerMl:'Densidade|Densidade g/ml'},['name','kcal']]
  };
  const coll=k=>k==='follow'?'checkins':k;
- const EXAMPLE={name:'Maria Silva',birth:'15/03/1990',email:'maria@email.com',phone:'11999998888',sex:'Feminino',goal:'Reeducação alimentar',status:'Ativo',date:'10/11/2026',text:'Consulta de retorno, boa adesão.',weight:'68,5',height:'1,65',waist:'80',description:'Consulta nutricional',kind:'Receita',amount:'280,00',due:'10/11/2026',paidAt:'10/11/2026',note:'Dormiu melhor e bebeu mais água.',adherence:'85',water:'2000',sleep:'7',time:'09:00',type:'Retorno',duration:'50',location:'Consultório',value:'280,00',title:'Beber 2 litros de água por dia',category:'Cereais',kcal:'124',protein:'2,6',carbs:'25,8',fat:'1',fiber:'2,7',source:'TACO'};
+ const EXAMPLE={name:'Maria Silva',birth:'15/03/1990',email:'maria@email.com',phone:'11999998888',sex:'Feminino',goal:'Reeducação alimentar',status:'Ativo',date:'10/11/2026',text:'Consulta de retorno, boa adesão.',weight:'68,5',height:'1,65',waist:'80',description:'Consulta nutricional',kind:'Receita',amount:'280,00',due:'10/11/2026',paidAt:'10/11/2026',note:'Dormiu melhor e bebeu mais água.',adherence:'85',water:'2000',sleep:'7',time:'09:00',type:'Retorno',duration:'50',location:'Consultório',value:'280,00',title:'Beber 2 litros de água por dia',category:'Cereais',kcal:'124',protein:'2,6',carbs:'25,8',fat:'1',fiber:'2,7',source:'TACO',measureUnit:'g',referenceAmount:'100',densityGPerMl:''};
  const label=k=>types[kind][2][k].split('|')[0];
  let wb,rows,kind,map,header,tab,preview,source,session=0,page,filter;
  function date(s){
@@ -122,8 +122,15 @@ const Migration=(()=>{
     if(kind==='foods'){
      const n0=(x,k)=>{x=String(x||'').trim();if(!x||/^0([.,]0+)?$/.test(x))return 0;return num(x,k)};
      for(const k of ['kcal','protein','carbs','fat','fiber'])v[k]=n0(v[k],k);
-     if(v.kcal>900||v.protein+v.carbs+v.fat>100.5)fail('Confira calorias e macronutrientes (valores por 100 g).');
-     v.category||='Meus alimentos';v.source||='Importado da planilha';v.unit='100 g';delete v.birth;delete v.email;
+     const rawUnit=String(v.measureUnit||'g').trim().toLowerCase(),parsed=rawUnit.match(/^(?:(\d+(?:[.,]\d+)?)\s*)?(g|gramas?|ml|mililitros?|un|unidades?|por[cç][aã]o)$/);
+     if(!parsed)fail('Unidade inválida: use g, mL ou un.');
+     v.measureUnit=N.measureUnit(parsed[2]);v.referenceAmount=v.referenceAmount?num(v.referenceAmount,'referenceAmount'):parsed[1]?Number(parsed[1].replace(',','.')):v.measureUnit==='un'?1:100;
+     if(v.referenceAmount>10000)fail('Quantidade de referência deve ser até 10000.');
+     v.densityGPerMl=v.densityGPerMl?num(v.densityGPerMl,'densityGPerMl'):null;
+     if(v.densityGPerMl!==null&&v.densityGPerMl>25)fail('Confira a densidade em g/mL.');
+     const mass=v.measureUnit==='g'?v.referenceAmount:v.measureUnit==='ml'&&v.densityGPerMl?v.referenceAmount*v.densityGPerMl:null;
+     if(v.kcal>100000||(mass!==null&&v.protein+v.carbs+v.fat>mass+.5))fail('Confira calorias, nutrientes e a quantidade de referência.');
+     v.category||='Meus alimentos';v.source||='Importado da planilha';v.unit=N.foodBasis(v).label;delete v.birth;delete v.email;
      if(seen.has(key(v)))fail('Alimento já cadastrado.');seen.add(key(v));
     }else if(kind==='patients'){
      if(list.some(p=>!v.birth||!p.birth||p.birth===v.birth))fail('Possível duplicidade de nome e nascimento.');

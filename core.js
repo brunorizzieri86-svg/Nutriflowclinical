@@ -1,6 +1,6 @@
 'use strict';
 window.N=(()=>{
- const VERSION='0.11.0',FORMAT='nutriflow-clinical-backup',TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
+ const VERSION='0.12.1',FORMAT='nutriflow-clinical-backup',TODAY=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Sao_Paulo'}).format(new Date());
  const uid=()=>crypto.randomUUID(),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=(s,opts={})=>s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR',opts):'—',br=(n,d=1)=>Number(n).toLocaleString('pt-BR',{maximumFractionDigits:d,minimumFractionDigits:d}),money=c=>(Number(c)/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
  const addDays=(s,n)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
@@ -31,7 +31,7 @@ window.N=(()=>{
  d.documents.push({id:'docdemo1',kind:'report',patientId:'p0',patientName:d.patients[0].name,patientBirth:d.patients[0].birth,title:'Orientações do acompanhamento',type:'Orientações',date:TODAY,createdAt:new Date().toISOString(),profile:structuredClone(profile),demo:true,sections:[{heading:'Sobre este exemplo',text:'Documento fictício para demonstrar o histórico, a prévia e a geração do PDF. Não é uma prescrição clínica.'},{heading:'Próximos passos',text:'Registrar as dificuldades da rotina, conferir preferências e combinar as ações no próximo retorno.'}]},{id:'docdemo2',kind:'report',patientId:'p2',patientName:d.patients[2].name,patientBirth:d.patients[2].birth,title:'Registro de acompanhamento',type:'Acompanhamento',date:addDays(TODAY,-2),createdAt:new Date(Date.now()-86400000).toISOString(),profile:structuredClone(profile),demo:true,sections:[{heading:'Registro demonstrativo',text:'Relatos, datas e metas apresentados apenas para explorar a organização dos documentos.'}]});
  for(let i=5;i<24;i++)d.checkins.push({id:'cx'+i,patientId:'p'+(i%8),date:addDays(TODAY,-i),adherence:70+(i*7)%25,water:1400+(i*90)%900,sleep:6+(i%3),note:'Registro fictício de acompanhamento.',meal:'Jantar',mood:['Bem','Ótimo','Regular'][i%3],hunger:4+i%4});
  d.demoExperienceVersion=3;return d}
- function validate(d){if(!d||d.schema!==1||typeof d.profile!=='object'||!d.profile)throw Error('Estrutura de backup incompatível.');for(const c of ['catalog','quotes'])if(d[c]===undefined)d[c]=[];for(const c of collections){if(!Array.isArray(d[c])||d[c].length>50000)throw Error('Coleção inválida: '+c);const ids=new Set;for(const r of d[c]){if(!r||typeof r.id!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(r.id)||ids.has(r.id))throw Error('Registro inválido ou duplicado em '+c);ids.add(r.id)}}const p=new Set(d.patients.map(x=>x.id));for(const c of ['appointments','evaluations','notes','plans','goals','checkins'])for(const r of d[c])if(!p.has(r.patientId))throw Error('Vínculo de paciente inválido.');for(const e of d.evaluations){if(!(e.weight>0&&e.weight<600&&e.height>.3&&e.height<2.7)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))throw Error('Medidas inválidas no backup.')}for(const t of d.transactions)if(!Number.isSafeInteger(t.amount)||t.amount<=0)throw Error('Valor financeiro inválido.');for(const plan of d.plans){if(!Array.isArray(plan.meals)||plan.meals.some(m=>!Array.isArray(m.items)||m.items.some(i=>!(i.grams>0))))throw Error('Plano alimentar inválido.')}return d}
+ function validate(d){if(!d||d.schema!==1||typeof d.profile!=='object'||!d.profile)throw Error('Estrutura de backup incompatível.');for(const c of ['catalog','quotes'])if(d[c]===undefined)d[c]=[];for(const c of collections){if(!Array.isArray(d[c])||d[c].length>50000)throw Error('Coleção inválida: '+c);const ids=new Set;for(const r of d[c]){if(!r||typeof r.id!=='string'||!/^[a-zA-Z0-9_-]{1,100}$/.test(r.id)||ids.has(r.id))throw Error('Registro inválido ou duplicado em '+c);ids.add(r.id)}}const p=new Set(d.patients.map(x=>x.id));for(const c of ['appointments','evaluations','notes','plans','goals','checkins'])for(const r of d[c])if(!p.has(r.patientId))throw Error('Vínculo de paciente inválido.');for(const f of d.foods){if(f.measureUnit&&!['g','ml','un'].includes(f.measureUnit))throw Error('Unidade do alimento inválida.');if(f.densityGPerMl!=null&&(!Number.isFinite(Number(f.densityGPerMl))||Number(f.densityGPerMl)<=0||Number(f.densityGPerMl)>25))throw Error('Densidade do alimento inválida.');if(f.referenceAmount!==undefined&&(!Number.isFinite(Number(f.referenceAmount))||Number(f.referenceAmount)<=0||Number(f.referenceAmount)>10000))throw Error('Quantidade de referência inválida.')}for(const plan of d.plans)for(const m of Array.isArray(plan.meals)?plan.meals:[])for(const i of Array.isArray(m.items)?m.items:[])if(i.quantityUnit&&!['g','ml','un'].includes(i.quantityUnit))throw Error('Unidade da porção inválida.');for(const e of d.evaluations){if(!(e.weight>0&&e.weight<600&&e.height>.3&&e.height<2.7)||!/^\d{4}-\d{2}-\d{2}$/.test(e.date))throw Error('Medidas inválidas no backup.')}for(const t of d.transactions)if(!Number.isSafeInteger(t.amount)||t.amount<=0)throw Error('Valor financeiro inválido.');for(const plan of d.plans){if(!Array.isArray(plan.meals)||plan.meals.some(m=>!Array.isArray(m.items)||m.items.some(i=>!(i.grams>0))))throw Error('Plano alimentar inválido.')}return d}
  let db;
  /* ===== Cofre local (v0.9.0): cifra AES-GCM 256 dos registros e anexos neste aparelho =====
     A chave deriva da senha (PBKDF2-SHA256) e só existe em memória. Sem a senha não há como abrir os dados. */
@@ -118,7 +118,35 @@ window.N=(()=>{
  const bmi=e=>e&&e.height>0?e.weight/(e.height*e.height):null;
  function body(e,method='fatFold'){if(!e||e[method]===''||e[method]==null)return null;const fat=Number(e[method]);if(!Number.isFinite(fat)||fat<0||fat>=100)return null;return {fat:e.weight*fat/100,lean:e.weight*(1-fat/100)}}
  const latest=(d,pid)=>d.evaluations.filter(e=>e.patientId===pid).sort((a,b)=>b.date.localeCompare(a.date))[0];
- function nutrients(plan,d){let out={kcal:0,protein:0,carbs:0,fat:0,missing:false};for(const m of plan?.meals||[])for(const i of m.items){const f=(plan.foodSnapshot||d.foods).find(f=>f.id===i.foodId);if(!f){out.missing=true;continue}for(const k of ['kcal','protein','carbs','fat'])out[k]+=Number(f[k]||0)*Number(i.grams)/100}return out}
+ // Composition and serving units are explicit. Legacy records retain their original 100 g basis.
+ const measureUnit=u=>{const v=String(u||'').trim().toLowerCase();return /^(ml|mililitros?|mililiters?)$/.test(v)?'ml':/^(un|unidade|unidades|por[cç][aã]o|por[cç][oõ]es)$/.test(v)?'un':'g'};
+ const measureLabel=u=>measureUnit(u)==='ml'?'mL':measureUnit(u)==='un'?'un':'g';
+ function foodBasis(f){
+  const unit=f?.measureUnit?measureUnit(f.measureUnit):/ml/i.test(f?.unit||'')?'ml':/un|porç/i.test(f?.unit||'')?'un':'g';
+  const parsed=Number(String(f?.unit||'').replace(',','.').match(/^([0-9]+(?:\.[0-9]+)?)/)?.[1]);
+  const quantity=Number(f?.referenceAmount)>0?Number(f.referenceAmount):parsed>0?parsed:unit==='un'?1:100;
+  return {unit,quantity,label:br(quantity,Number.isInteger(quantity)?0:1)+' '+measureLabel(unit)}
+ }
+ function foodFactor(f,amount,unit){
+  if(!f||!Number.isFinite(Number(amount))||Number(amount)<0)return null;
+  const basis=foodBasis(f),u=unit?measureUnit(unit):basis.unit;let q=Number(amount);
+  if(u!==basis.unit){
+   const rho=Number(f.densityGPerMl);
+   if(!['g','ml'].includes(u)||!['g','ml'].includes(basis.unit)||!(rho>0&&Number.isFinite(rho)))return null;
+   q=u==='g'?q/rho:q*rho
+  }
+  return q/basis.quantity
+ }
+ const foodNormalized=(f,key)=>Number(f?.[key]||0)*(foodBasis(f).unit==='un'?1:100)/foodBasis(f).quantity;
+ const itemUnit=i=>measureUnit(i?.quantityUnit||'g');
+ const itemLabel=i=>br(Number(i.grams),Number.isInteger(Number(i.grams))?0:1)+' '+measureLabel(itemUnit(i));
+ function shoppingRows(plan,d){
+  const groups=new Map(),foods=plan.foodSnapshot||d.foods;
+  for(const m of plan.meals||[])for(const i of m.items||[]){const u=itemUnit(i),key=i.foodId+'|'+u;let row=groups.get(key);if(!row){row={foodId:i.foodId,name:foods.find(f=>f.id===i.foodId)?.name||'Não localizado',unit:u,amount:0};groups.set(key,row)}row.amount+=Number(i.grams)}
+  return [...groups.values()].map(r=>({...r,label:br(r.amount,Number.isInteger(r.amount)?0:1)+' '+measureLabel(r.unit)}))
+ }
+ function nutrients(plan,d){let out={kcal:0,protein:0,carbs:0,fat:0,missing:false};for(const m of plan?.meals||[])for(const i of m.items){const f=(plan.foodSnapshot||d.foods).find(f=>f.id===i.foodId),factor=foodFactor(f,i.grams,itemUnit(i));if(factor===null){out.missing=true;continue}for(const k of ['kcal','protein','carbs','fat'])out[k]+=Number(f[k]||0)*factor}return out}
+
  function flow(d,month){const ts=d.transactions.filter(t=>(t.status==='Pago'?t.paidAt:t.due)?.startsWith(month));const sum=(kind,status)=>ts.filter(t=>t.kind===kind&&t.status===status).reduce((a,t)=>a+t.amount,0);return {income:sum('Receita','Pago'),expense:sum('Despesa','Pago'),pending:sum('Receita','Pendente'),payable:sum('Despesa','Pendente')}}
  function conflict(d,a){const start=a.time.split(':').reduce((h,m,i)=>h+Number(m)*(i?1:60),0),end=start+Number(a.duration);return d.appointments.find(x=>{if(x.id===a.id||x.date!==a.date||x.status==='Cancelada')return false;const s=x.time.split(':').reduce((h,m,i)=>h+Number(m)*(i?1:60),0);return start<s+Number(x.duration)&&s<end})}
  async function encrypt(d,password){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt']);const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(d)));let binary='';new Uint8Array(ct).forEach(b=>binary+=String.fromCharCode(b));return {format:FORMAT,encrypted:true,version:1,iterations:310000,salt:b64(salt),iv:b64(iv),data:btoa(binary)}}
@@ -133,5 +161,5 @@ window.N=(()=>{
   })
  })
  }
- return {vault,del,restore,VERSION,FORMAT,TODAY,uid,esc,date,br,money,addDays,age,empty,demo,validate,collections,open,read,write,bmi,body,latest,nutrients,flow,conflict,encrypt,decrypt};
+ return {vault,del,restore,VERSION,FORMAT,TODAY,uid,esc,date,br,money,addDays,age,empty,demo,validate,collections,open,read,write,bmi,body,latest,measureUnit,measureLabel,foodBasis,foodFactor,foodNormalized,itemUnit,itemLabel,shoppingRows,nutrients,flow,conflict,encrypt,decrypt};
 })();

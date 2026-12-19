@@ -46,7 +46,7 @@ const tutorialModules=[
  {id:'biblioteca',icon:'leaf',name:'Biblioteca de alimentos',about:'Mais de 500 alimentos com filtros.',steps:[
   {v:'library',t:'.lib-search',h:'Busque qualquer alimento',b:'Digite parte do nome. A lista filtra enquanto você escreve.'},
   {v:'library',t:'.lib-chips',h:'Categorias',b:'Frutas, cereais, carnes, laticínios, bebidas, leguminosas e mais. Toque numa categoria para limitar a lista.'},
-  {v:'library',t:'.lib-filters',h:'Seletores por calorias e foco',b:'Escolha a faixa de calorias, um foco (rico em proteína, baixo carboidrato, rico em fibra) e a ordenação. Tudo por 100 g.'},
+  {v:'library',t:'.lib-filters',h:'Seletores por calorias e foco',b:'Escolha a faixa de calorias, um foco (rico em proteína, baixo carboidrato, rico em fibra) e a ordenação. Respeite a base de medida de cada alimento.'},
   {v:'library',t:'.food-grid',h:'Calculadora de porção',b:'Abra um alimento para ver calorias e macros na porção que você digitar. Cadastre também os seus próprios alimentos, com categoria.'}]},
  {id:'metas',icon:'heart',name:'Acompanhamento e metas',about:'Metas por paciente e adesão.',steps:[
   {v:'follow',t:'.stats',h:'Acompanhe entre as consultas',b:'Registre o relato do paciente e as dificuldades. Adesão, água e sono são informados por quem acompanha.'},
