@@ -339,5 +339,6 @@ const Cloud=(()=>{
  }
  function init(){wire()}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- return {open,signIn,signOut,now,hash,canon,sync,schedulePush,fetchFile,session,authenticate,requestRecovery,acceptLink,changePassword,logout,status:()=>st};
+ async function rpc(fn,args){const c=await client();const {data,error}=await c.rpc(fn,args||{});if(error)throw error;return data}
+ return {open,signIn,signOut,now,hash,canon,sync,schedulePush,fetchFile,session,authenticate,requestRecovery,acceptLink,changePassword,logout,rpc,status:()=>st};
 })();
