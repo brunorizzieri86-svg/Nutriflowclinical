@@ -141,3 +141,7 @@
  body .access-main .access-mobile-brand .nf-lockup{width:min(190px,62%);position:relative;z-index:1;background-color:transparent!important;border:0!important;box-shadow:none!important;border-radius:0;filter:url(#onNavy)!important}
  .access-footer .developer-mark{mix-blend-mode:multiply}
 }
+/* imagens de marca com fundo transparente (sem caixa branca) */
+.nf-lockup,.nf-mono{background-image:url("nutriflow-t.png")}
+.br-symbol{background-image:url("bruno-rizzieri-t.png");mix-blend-mode:normal}
+body .developer-mark{background-image:url('developer-signatures-t.webp')!important}

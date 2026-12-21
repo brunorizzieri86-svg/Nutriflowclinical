@@ -1,0 +1,27 @@
+/* NutriFlow · Instalar o app */
+.ins-modal{width:540px}
+.ins-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:26px;padding:34px 36px 30px;color:#fff;background:radial-gradient(ellipse at 100% 110%,#0f7f8f 0,transparent 60%),radial-gradient(ellipse at 0 0,#0b4f9a 0,transparent 55%),linear-gradient(150deg,#063563,#031a38 85%)}
+.ins-hero .plan-kicker{color:#6fe6c8}.ins-hero h2{font-size:27px;line-height:1.15;letter-spacing:-.9px;margin:8px 0 8px}.ins-hero p{color:#c3d6e8;font-size:14px}
+.ins-device{flex:none;position:relative;display:grid;justify-items:center;align-content:center;gap:8px;color:#dbe9f7;font-size:11px;font-weight:600;letter-spacing:.2px}
+.ins-device.phone{width:104px;height:178px;border-radius:24px;background:linear-gradient(160deg,#16467e,#0a2a52);border:2px solid #ffffff38;box-shadow:inset 0 0 0 5px #041a36,0 16px 34px #0007}
+.ins-device.phone:before{content:"";position:absolute;top:11px;width:34px;height:5px;border-radius:5px;background:#041a36}
+.ins-device.desk{width:150px;height:104px;border-radius:12px;background:linear-gradient(160deg,#16467e,#0a2a52);border:2px solid #ffffff38;box-shadow:inset 0 0 0 5px #041a36,0 16px 34px #0007;margin-bottom:18px}
+.ins-device.desk:after{content:"";position:absolute;bottom:-18px;width:70px;height:12px;border-radius:0 0 8px 8px;background:#0b2b52;border:2px solid #ffffff28;border-top:0}
+.ins-device img{width:58px;height:58px;border-radius:15px;box-shadow:0 8px 18px #0006,0 0 0 4px #ffffff14;animation:insPop 2.4s ease-in-out infinite}
+@keyframes insPop{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.ins-feats{list-style:none;margin:0 0 20px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.ins-feats li{display:flex;gap:9px;align-items:flex-start}.ins-feats svg{flex:none;color:#fff;background:#14b493;border-radius:50%;padding:2px;width:18px;height:18px;margin-top:2px}
+.ins-feats b{display:block;font-size:13.5px;color:#10263f}.ins-feats small{display:block;font-size:12px;color:#6a7f93}
+.btn.ins-go{width:100%;min-height:54px;font-size:15px;gap:10px}
+.ins-note{text-align:center;font-size:12px;color:#6a7f93;margin-top:10px!important}
+.ins-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ins-steps li{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#f4f8fd;border:1px solid #e1eaf4}
+.ins-steps i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#fff;color:#1f5fd0;border:1px solid #dbe6f3;box-shadow:0 2px 6px #183f6810}
+.ins-ic-txt{font-size:12px;color:#0b8f76;letter-spacing:.5px}
+.ins-steps span{font-size:14px;color:#10263f;line-height:1.35}.ins-steps em{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;margin-right:7px;border-radius:7px;background:#245fc4;color:#fff;font-size:11px;font-weight:800;vertical-align:1px}
+.ins-steps small{display:block;color:#6a7f93;font-size:12px;margin:2px 0 0 27px}
+.ins-modal .plan-actions{margin-top:20px}
+.ins-nav svg{color:#6fe6c8}
+.cfg-link.ins-line>span:first-child{background:linear-gradient(150deg,#e6efff,#d7e5ff)!important;color:#1f5fd0!important}
+@media(max-width:760px){.ins-hero{padding:26px 20px 22px;gap:16px}.ins-hero h2{font-size:21px}.ins-hero p{font-size:13px}.ins-device.phone{width:82px;height:140px;border-radius:20px}.ins-device img{width:46px;height:46px;border-radius:12px}.ins-device.desk{width:110px;height:78px}
+ .ins-feats{grid-template-columns:1fr 1fr;gap:10px}.ins-feats small{display:none}}
